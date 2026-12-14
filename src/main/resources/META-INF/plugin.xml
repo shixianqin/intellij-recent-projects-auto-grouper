@@ -1,0 +1,26 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <id>recent-project-groups</id>
+    <name>Recent Projects Auto Grouper</name>
+    <vendor>sxq</vendor>
+
+    <description><![CDATA[
+        <p>Automatically groups the <b>Recent Projects</b> list on the Welcome Screen by folder.</p>
+        <p>Projects share a group only when their parent folder has at least two recent projects.
+        All existing groups, including manually created groups, are reorganized by this rule.
+        Recent project entries are kept when their group is removed.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="recentprojectgroups.RecentProjectGroupsService"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener class="recentprojectgroups.RecentProjectGroupsStartupListener"
+                  topic="com.intellij.ide.AppLifecycleListener"/>
+        <listener class="recentprojectgroups.RecentProjectGroupsStartupListener"
+                  topic="com.intellij.ide.plugins.DynamicPluginListener"/>
+    </applicationListeners>
+</idea-plugin>
